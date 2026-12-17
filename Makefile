@@ -1,26 +1,13 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -O3 -Wall
 
-SRCS = main.cpp funkcijos.cpp studentas.cpp
-OBJS = $(SRCS:.cpp=.o)
-TARGET = programa.exe
-TEST_TARGET = testai.exe
+all: studentas.dll programa.exe
 
-all: $(TARGET)
+studentas.dll: studentas.cpp studentas.h zmogus.h
+	$(CXX) $(CXXFLAGS) -shared -o studentas.dll studentas.cpp -Wl,--out-implib,libstudentas.a
 
-$(TARGET): $(OBJS)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)
-
-test: testai.cpp studentas.cpp studentas.h zmogus.h
-	$(CXX) $(CXXFLAGS) -o $(TEST_TARGET) testai.cpp studentas.cpp
-	./$(TEST_TARGET)
-
-%.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+programa.exe: main.cpp funkcijos.cpp studentas.dll
+	$(CXX) $(CXXFLAGS) -o programa.exe main.cpp funkcijos.cpp -L. -lstudentas
 
 clean:
-ifeq ($(OS),Windows_NT)
-	-del /f /q $(OBJS) $(TARGET) $(TEST_TARGET) 2>nul
-else
-	rm -f $(OBJS) $(TARGET) $(TEST_TARGET)
-endif
+	rm -f *.o *.a *.dll *.exe
