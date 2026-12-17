@@ -19,3 +19,4 @@ Programa skirta studentų galutinių pažymių skaičiavimui, duomenų generavim
 - Paruoštas **`setup.iss`** scenarijus, kuris įtraukia `programa.exe` ir `studentas.dll`, sukuria reikiamas nuorodas ir įjungia administratoriaus teises pačiai programai.
 
 ## Diegimo ir nuorodų demonstracija
+<img width="547" height="213" alt="image" src="https://github.com/user-attachments/assets/59f52b94-27d1-4081-8ba4-56a2105bdba5" />
